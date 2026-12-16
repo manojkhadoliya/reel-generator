@@ -38,5 +38,24 @@
       "publishedAt": "2026-11-13T07:28:11.898Z",
       "permalink": "https://www.instagram.com/reel/DfrF8BgjBCq/"
     }
+  },
+  {
+    "slug": "how-https-keeps-your-password-secret-on-public-wi-fi",
+    "topic": "How HTTPS keeps your password secret on public Wi-Fi",
+    "language": "en",
+    "s3Url": "s3://reel-generater/reels/how-https-keeps-your-password-secret-on-public-wi-fi/2026-11-17.mp4",
+    "date": "2026-11-17",
+    "instagram": {
+      "status": "published",
+      "caption": "Anyone on café Wi-Fi can capture your packets. So why can't they read your password?\n\nHTTPS has your browser and the server agree on a session key in public without ever sending it, and the certificate proves you're really talking to your bank. On the Wi-Fi, your login is just random bytes.\n\n#https #tls #cybersecurity #websecurity #networking #softwareengineering #programming",
+      "etag": "\"ddcb595e8fba75cc480855ffceaeca78-2\"",
+      "account": "stack.future",
+      "coverS3Url": "s3://reel-generater/reels/how-https-keeps-your-password-secret-on-public-wi-fi/2026-11-17-cover.jpg",
+      "coverEtag": "\"d28ea1a257606b71a1a6de9fd47d4cd8\"",
+      "containerId": "18224152618349004",
+      "mediaId": "18113009521920057",
+      "publishedAt": "2026-11-17T07:03:36.356Z",
+      "permalink": "https://www.instagram.com/reel/Df1WVEGjP8p/"
+    }
   }
 ]
