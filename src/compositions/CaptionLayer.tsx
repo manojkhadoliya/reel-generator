@@ -29,15 +29,18 @@ export function CaptionLayer({ beats }: { beats: Beat[] }) {
         right: theme.layout.stagePadding,
         bottom: theme.layout.captionBottomOffset,
         opacity,
+        transform: `translateY(${(1 - opacity) * 24}px)`,
         textAlign: "center",
       }}
     >
       <div
         style={{
           display: "inline-block",
-          padding: "16px 28px",
-          borderRadius: 12,
+          padding: "20px 32px",
+          borderRadius: 28,
           background: theme.colors.captionBg,
+          border: "2px solid #FFFFFF",
+          boxShadow: `0 20px 60px ${theme.colors.shadow}`,
           color: theme.colors.caption,
           fontFamily: theme.font.family,
           fontWeight: theme.font.caption.weight,

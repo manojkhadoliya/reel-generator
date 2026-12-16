@@ -1,8 +1,8 @@
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { z } from "zod";
-import { theme } from "../diagrams/shared/theme";
 import { ReelScriptSchema } from "../pipeline/types";
 import { AudioTrack } from "./AudioTrack";
+import { Board } from "./Board";
 import { BrandWatermark } from "./BrandWatermark";
 import { CaptionLayer } from "./CaptionLayer";
 import { DiagramStage } from "./DiagramStage";
@@ -21,7 +21,8 @@ export function TechReel({ script, audioFileName }: TechReelProps) {
   const introDuration = introFrames(fps);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: theme.colors.background }}>
+    <AbsoluteFill>
+      <Board slug={script.slug} beats={script.beats} />
       <Sequence from={0} durationInFrames={introDuration} name="intro">
         <Thumbnail script={script} />
       </Sequence>

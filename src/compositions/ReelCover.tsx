@@ -2,6 +2,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { z } from "zod";
 import { theme } from "../diagrams/shared/theme";
 import { ReelScriptSchema } from "../pipeline/types";
+import { Board } from "./Board";
 
 export const reelCoverPropsSchema = z.object({
   script: ReelScriptSchema,
@@ -20,13 +21,14 @@ export function ReelCover({ script }: ReelCoverProps) {
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 50% 42%, #16204a 0%, ${theme.colors.background} 55%)`,
         alignItems: "center",
         justifyContent: "center",
       }}
     >
+      <Board slug={script.slug} />
       <div
         style={{
+          position: "relative",
           width: theme.layout.width,
           height: theme.layout.width,
           padding: `40px ${theme.layout.stagePadding}px`,
@@ -45,7 +47,7 @@ export function ReelCover({ script }: ReelCoverProps) {
             height: LOGO_SIZE,
             // The logo is a circle on a black square; clipping hides the square's corners.
             borderRadius: "50%",
-            boxShadow: "0 0 80px rgba(56,130,246,0.35)",
+            boxShadow: `0 0 0 14px #FFFFFF, 0 24px 80px ${theme.colors.shadow}`,
           }}
         />
         <div
@@ -60,7 +62,7 @@ export function ReelCover({ script }: ReelCoverProps) {
           }}
         >
           {/* Non-breaking hyphens keep terms like "6-digit" on one line. */}
-          {script.topic.replaceAll("-", "‑")}
+          {script.topic.replaceAll("-", "\u2011")}
         </div>
       </div>
     </AbsoluteFill>

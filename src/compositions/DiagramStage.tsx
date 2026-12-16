@@ -1,9 +1,9 @@
-import { Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Sequence, useVideoConfig } from "remotion";
 import { EventLoopDiagram } from "../diagrams/EventLoopDiagram";
+import { HTTPSDiagram } from "../diagrams/HTTPSDiagram";
 import { FaceIDDiagram } from "../diagrams/FaceIDDiagram";
 import { JWTDiagram } from "../diagrams/JWTDiagram";
 import { SessionDiagram } from "../diagrams/SessionDiagram";
-import { theme } from "../diagrams/shared/theme";
 import type { DiagramComponent } from "../diagrams/shared/types";
 import { TOTPDiagram } from "../diagrams/TOTPDiagram";
 import { VPNDiagram } from "../diagrams/VPNDiagram";
@@ -17,23 +17,24 @@ export const DIAGRAM_REGISTRY: Record<string, DiagramComponent> = {
   vpn: VPNDiagram,
   totp: TOTPDiagram,
   eventloop: EventLoopDiagram,
+  https: HTTPSDiagram,
 };
 
-function BeatDiagram({ beat }: { beat: Beat }) {
-  const frame = useCurrentFrame(); // beat-relative, thanks to the enclosing <Sequence>
-  const { fps } = useVideoConfig();
-  const progress = spring({ frame, fps, config: theme.spring.arrow });
-
+function BeatDiagram({ beat, previous }: { beat: Beat; previous?: Beat }) {
   if (beat.visual.type !== "diagram") return null;
 
   const [diagramId, stateKey] = beat.visual.diagramState.split(":");
   const Diagram = DIAGRAM_REGISTRY[diagramId];
   if (!Diagram || !stateKey) return null;
 
+  // What the previous beat left on the board, so this beat only animates what's new.
+  const [prevDiagramId, prevStateKey] =
+    previous?.visual.type === "diagram" ? previous.visual.diagramState.split(":") : [];
+
   return (
     <Diagram
       state={stateKey}
-      progress={progress}
+      prevState={prevDiagramId === diagramId ? prevStateKey : undefined}
       highlightNodes={beat.visual.highlightNodes}
     />
   );
@@ -45,14 +46,14 @@ export function DiagramStage({ beats }: { beats: Beat[] }) {
 
   return (
     <>
-      {ranges.map(({ beat, startFrame, endFrame }) => (
+      {ranges.map(({ beat, startFrame, endFrame }, index) => (
         <Sequence
           key={beat.id}
           from={startFrame}
           durationInFrames={endFrame - startFrame}
           name={beat.id}
         >
-          <BeatDiagram beat={beat} />
+          <BeatDiagram beat={beat} previous={ranges[index - 1]?.beat} />
         </Sequence>
       ))}
     </>

@@ -1,9 +1,7 @@
-import { Arrow } from "./shared/Arrow";
-import { Node } from "./shared/Node";
+import { defineDiagram } from "./shared/defineDiagram";
 import type {
   DiagramArrowSpec,
   DiagramNodeSpec,
-  DiagramProps,
   DiagramStateConfig,
 } from "./shared/types";
 
@@ -16,6 +14,7 @@ import type {
 
 const NODES: Record<string, DiagramNodeSpec> = {
   phone: {
+    icon: "phone",
     role: "client",
     label: "iPhone",
     subLabel: "User glance",
@@ -23,6 +22,7 @@ const NODES: Record<string, DiagramNodeSpec> = {
     y: 280,
   },
   truedepth: {
+    icon: "face",
     role: "server",
     label: "TrueDepth",
     subLabel: "IR flood + dots",
@@ -30,6 +30,7 @@ const NODES: Record<string, DiagramNodeSpec> = {
     y: 680,
   },
   neuralEngine: {
+    icon: "cpu",
     role: "token",
     label: "Neural Engine",
     subLabel: "A-series chip",
@@ -37,6 +38,7 @@ const NODES: Record<string, DiagramNodeSpec> = {
     y: 1100,
   },
   secureEnclave: {
+    icon: "shield",
     role: "db",
     label: "Secure Enclave",
     subLabel: "Stored face model",
@@ -44,6 +46,7 @@ const NODES: Record<string, DiagramNodeSpec> = {
     y: 1100,
   },
   result: {
+    icon: "unlock",
     role: "client",
     label: "Unlock",
     subLabel: "Authenticated",
@@ -131,48 +134,4 @@ export const STATES: Record<string, DiagramStateConfig> = {
   },
 };
 
-export function FaceIDDiagram({
-  state,
-  progress,
-  highlightNodes,
-}: DiagramProps) {
-  const config = STATES[state] ?? STATES.idle;
-
-  return (
-    <>
-      {config.arrows.map((arrowId) => {
-        const spec = ARROWS[arrowId];
-        const from = NODES[spec.from];
-        const to = NODES[spec.to];
-        return (
-          <Arrow
-            key={arrowId}
-            from={{ x: from.x, y: from.y }}
-            to={{ x: to.x, y: to.y }}
-            progress={progress}
-            state={config.arrowState?.[arrowId] ?? "active"}
-            label={spec.label}
-            labelOffsetY={spec.labelOffsetY}
-          />
-        );
-      })}
-      {config.nodes.map((nodeId) => {
-        const spec = NODES[nodeId];
-        const isHighlighted = highlightNodes?.includes(nodeId);
-        return (
-          <Node
-            key={nodeId}
-            label={spec.label}
-            subLabel={spec.subLabel}
-            role={spec.role}
-            state={
-              config.nodeState?.[nodeId] ?? (isHighlighted ? "active" : "idle")
-            }
-            x={spec.x}
-            y={spec.y}
-          />
-        );
-      })}
-    </>
-  );
-}
+export const FaceIDDiagram = defineDiagram(NODES, ARROWS, STATES);

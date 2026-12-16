@@ -1,6 +1,5 @@
-import { Arrow } from "./shared/Arrow";
-import { Node } from "./shared/Node";
-import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfig } from "./shared/types";
+import { defineDiagram } from "./shared/defineDiagram";
+import type { DiagramArrowSpec, DiagramNodeSpec, DiagramStateConfig } from "./shared/types";
 
 /**
  * "How event loops work in Node.js" — single-threaded call stack + libuv variant.
@@ -11,11 +10,11 @@ import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfi
  */
 
 const NODES: Record<string, DiagramNodeSpec> = {
-  callStack: { role: "server", label: "Call Stack", subLabel: "Your JS code", x: 540, y: 260 },
-  asyncApis: { role: "token", label: "Libuv / OS", subLabel: "I/O, timers, thread pool", x: 540, y: 560 },
-  microtaskQueue: { role: "client", label: "Microtask Queue", subLabel: "Promises, nextTick", x: 300, y: 900 },
-  macrotaskQueue: { role: "db", label: "Callback Queue", subLabel: "Timers, I/O callbacks", x: 780, y: 900 },
-  eventLoop: { role: "server", label: "Event Loop", subLabel: "Stack empty? Drain queues", x: 540, y: 1240 },
+  callStack: { icon: "stack", role: "server", label: "Call Stack", subLabel: "Your JS code", x: 540, y: 260 },
+  asyncApis: { icon: "cpu", role: "token", label: "Libuv / OS", subLabel: "I/O, timers, thread pool", x: 540, y: 560 },
+  microtaskQueue: { icon: "queue", role: "client", label: "Microtask Queue", subLabel: "Promises, nextTick", x: 300, y: 900 },
+  macrotaskQueue: { icon: "queue", role: "db", label: "Callback Queue", subLabel: "Timers, I/O callbacks", x: 780, y: 900 },
+  eventLoop: { icon: "loop", role: "server", label: "Event Loop", subLabel: "Stack empty? Drain queues", x: 540, y: 1240 },
 };
 
 const ARROWS: Record<string, DiagramArrowSpec> = {
@@ -88,42 +87,4 @@ export const STATES: Record<string, DiagramStateConfig> = {
   },
 };
 
-export function EventLoopDiagram({ state, progress, highlightNodes }: DiagramProps) {
-  const config = STATES[state] ?? STATES.idle;
-
-  return (
-    <>
-      {config.arrows.map((arrowId) => {
-        const spec = ARROWS[arrowId];
-        const from = NODES[spec.from];
-        const to = NODES[spec.to];
-        return (
-          <Arrow
-            key={arrowId}
-            from={{ x: from.x, y: from.y }}
-            to={{ x: to.x, y: to.y }}
-            progress={progress}
-            state={config.arrowState?.[arrowId] ?? "active"}
-            label={spec.label}
-            labelOffsetY={spec.labelOffsetY}
-          />
-        );
-      })}
-      {config.nodes.map((nodeId) => {
-        const spec = NODES[nodeId];
-        const isHighlighted = highlightNodes?.includes(nodeId);
-        return (
-          <Node
-            key={nodeId}
-            label={spec.label}
-            subLabel={spec.subLabel}
-            role={spec.role}
-            state={config.nodeState?.[nodeId] ?? (isHighlighted ? "active" : "idle")}
-            x={spec.x}
-            y={spec.y}
-          />
-        );
-      })}
-    </>
-  );
-}
+export const EventLoopDiagram = defineDiagram(NODES, ARROWS, STATES);

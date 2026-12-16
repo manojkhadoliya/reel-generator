@@ -1,6 +1,5 @@
-import { Arrow } from "./shared/Arrow";
-import { Node } from "./shared/Node";
-import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfig } from "./shared/types";
+import { defineDiagram } from "./shared/defineDiagram";
+import type { DiagramArrowSpec, DiagramNodeSpec, DiagramStateConfig } from "./shared/types";
 
 /**
  * "How logout from all devices works" — stateless JWT variant.
@@ -11,10 +10,10 @@ import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfi
  */
 
 const NODES: Record<string, DiagramNodeSpec> = {
-  client: { role: "client", label: "Client", subLabel: "Device A", x: 300, y: 480 },
-  deviceB: { role: "client", label: "Client", subLabel: "Device B (old JWT)", x: 780, y: 480 },
-  server: { role: "server", label: "Auth Server", x: 540, y: 940 },
-  blocklist: { role: "token", label: "Token Blocklist", x: 540, y: 1400 },
+  client: { icon: "laptop", role: "client", label: "Client", subLabel: "Device A", x: 300, y: 480 },
+  deviceB: { icon: "phone", role: "client", label: "Client", subLabel: "Device B (old JWT)", x: 780, y: 480 },
+  server: { icon: "shield", role: "server", label: "Auth Server", x: 540, y: 940 },
+  blocklist: { icon: "ban", role: "token", label: "Token Blocklist", x: 540, y: 1400 },
 };
 
 const ARROWS: Record<string, DiagramArrowSpec> = {
@@ -57,42 +56,4 @@ export const STATES: Record<string, DiagramStateConfig> = {
   },
 };
 
-export function JWTDiagram({ state, progress, highlightNodes }: DiagramProps) {
-  const config = STATES[state] ?? STATES.idle;
-
-  return (
-    <>
-      {config.arrows.map((arrowId) => {
-        const spec = ARROWS[arrowId];
-        const from = NODES[spec.from];
-        const to = NODES[spec.to];
-        return (
-          <Arrow
-            key={arrowId}
-            from={{ x: from.x, y: from.y }}
-            to={{ x: to.x, y: to.y }}
-            progress={progress}
-            state={config.arrowState?.[arrowId] ?? "active"}
-            label={spec.label}
-            labelOffsetY={spec.labelOffsetY}
-          />
-        );
-      })}
-      {config.nodes.map((nodeId) => {
-        const spec = NODES[nodeId];
-        const isHighlighted = highlightNodes?.includes(nodeId);
-        return (
-          <Node
-            key={nodeId}
-            label={spec.label}
-            subLabel={spec.subLabel}
-            role={spec.role}
-            state={config.nodeState?.[nodeId] ?? (isHighlighted ? "active" : "idle")}
-            x={spec.x}
-            y={spec.y}
-          />
-        );
-      })}
-    </>
-  );
-}
+export const JWTDiagram = defineDiagram(NODES, ARROWS, STATES);

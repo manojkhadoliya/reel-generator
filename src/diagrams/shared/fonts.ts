@@ -1,14 +1,27 @@
-import { loadFont } from "@remotion/google-fonts/NotoSansDevanagari";
+import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
+import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
+import { loadFont as loadDevanagari } from "@remotion/google-fonts/NotoSansDevanagari";
 
 /**
- * Registers the Devanagari @font-face via Remotion's self-hosted Google Fonts bundle so Hindi
- * captions render correctly inside the headless-Chromium renderer regardless of which fonts
- * happen to be installed on the render host. Imported once (for its side effect) from the root
- * composition — theme.ts references the resulting family name in its font-family fallback chain.
+ * Registers @font-faces via Remotion's Google Fonts bundle so text renders the same inside the
+ * headless-Chromium renderer regardless of which fonts the render host has installed. Imported
+ * (for its side effect) through theme.ts.
  */
-// Only the devanagari subset and the weights theme.ts actually uses (400/600/700) — Latin text
-// keeps resolving through Segoe UI/Inter, this font only needs to cover glyphs those lack.
-export const { fontFamily: devanagariFontFamily } = loadFont("normal", {
+
+/** Primary UI face: node labels, captions, titles. */
+export const { fontFamily: uiFontFamily } = loadInter("normal", {
+  weights: ["500", "600", "700", "800"],
+  subsets: ["latin"],
+});
+
+/** Handwritten face for arrow labels, so they read like notes written on a board. */
+export const { fontFamily: handFontFamily } = loadCaveat("normal", {
+  weights: ["600", "700"],
+  subsets: ["latin"],
+});
+
+/** Covers Hindi (Devanagari) glyphs that Inter lacks. */
+export const { fontFamily: devanagariFontFamily } = loadDevanagari("normal", {
   weights: ["400", "600", "700"],
   subsets: ["devanagari"],
 });

@@ -1,6 +1,5 @@
-import { Arrow } from "./shared/Arrow";
-import { Node } from "./shared/Node";
-import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfig } from "./shared/types";
+import { defineDiagram } from "./shared/defineDiagram";
+import type { DiagramArrowSpec, DiagramNodeSpec, DiagramStateConfig } from "./shared/types";
 
 /**
  * "What is a VPN actually doing? (the tunnel analogy)"
@@ -12,10 +11,10 @@ import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfi
  */
 
 const NODES: Record<string, DiagramNodeSpec> = {
-  device: { role: "client", label: "Your Device", x: 540, y: 380 },
-  isp: { role: "db", label: "ISP / Wi-Fi", x: 540, y: 760 },
-  vpnServer: { role: "server", label: "VPN Server", x: 540, y: 1140 },
-  destination: { role: "token", label: "bank.com", x: 540, y: 1520 },
+  device: { icon: "laptop", role: "client", label: "Your Device", x: 540, y: 380 },
+  isp: { icon: "router", role: "db", label: "ISP / Wi-Fi", x: 540, y: 760 },
+  vpnServer: { icon: "shield", role: "server", label: "VPN Server", x: 540, y: 1140 },
+  destination: { icon: "bank", role: "token", label: "bank.com", x: 540, y: 1520 },
 };
 
 const ARROWS: Record<string, DiagramArrowSpec> = {
@@ -75,42 +74,4 @@ export const STATES: Record<string, DiagramStateConfig> = {
   },
 };
 
-export function VPNDiagram({ state, progress, highlightNodes }: DiagramProps) {
-  const config = STATES[state] ?? STATES.idle;
-
-  return (
-    <>
-      {config.arrows.map((arrowId) => {
-        const spec = ARROWS[arrowId];
-        const from = NODES[spec.from];
-        const to = NODES[spec.to];
-        return (
-          <Arrow
-            key={arrowId}
-            from={{ x: from.x, y: from.y }}
-            to={{ x: to.x, y: to.y }}
-            progress={progress}
-            state={config.arrowState?.[arrowId] ?? "active"}
-            label={spec.label}
-            labelOffsetY={spec.labelOffsetY}
-          />
-        );
-      })}
-      {config.nodes.map((nodeId) => {
-        const spec = NODES[nodeId];
-        const isHighlighted = highlightNodes?.includes(nodeId);
-        return (
-          <Node
-            key={nodeId}
-            label={spec.label}
-            subLabel={spec.subLabel}
-            role={spec.role}
-            state={config.nodeState?.[nodeId] ?? (isHighlighted ? "active" : "idle")}
-            x={spec.x}
-            y={spec.y}
-          />
-        );
-      })}
-    </>
-  );
-}
+export const VPNDiagram = defineDiagram(NODES, ARROWS, STATES);

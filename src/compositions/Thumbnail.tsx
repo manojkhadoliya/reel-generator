@@ -2,6 +2,7 @@ import { AbsoluteFill } from "remotion";
 import { z } from "zod";
 import { theme } from "../diagrams/shared/theme";
 import { ReelScriptSchema } from "../pipeline/types";
+import { Board } from "./Board";
 import { BrandWatermark } from "./BrandWatermark";
 import { DIAGRAM_REGISTRY } from "./DiagramStage";
 
@@ -25,12 +26,13 @@ export function Thumbnail({ script }: ThumbnailProps) {
   const representative = findRepresentativeDiagram(script);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: theme.colors.background }}>
+    <AbsoluteFill>
+      <Board slug={script.slug} />
       {representative && (
         <AbsoluteFill style={{ opacity: 0.35 }}>
           <representative.Diagram
             state={representative.stateKey}
-            progress={1}
+            instant
             highlightNodes={representative.highlightNodes}
           />
         </AbsoluteFill>
@@ -38,7 +40,7 @@ export function Thumbnail({ script }: ThumbnailProps) {
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(to top, rgba(11,15,26,0.95) 20%, rgba(11,15,26,0.55) 55%, rgba(11,15,26,0.25) 100%)",
+            "linear-gradient(to top, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0) 60%)",
         }}
       />
       <BrandWatermark />
@@ -58,9 +60,11 @@ export function Thumbnail({ script }: ThumbnailProps) {
             fontWeight: theme.font.caption.weight,
             fontSize: 84,
             lineHeight: 1.15,
+            textWrap: "balance",
           }}
         >
-          {script.topic}
+          {/* Non-breaking hyphens keep terms like "Wi-Fi" on one line. */}
+          {script.topic.replaceAll("-", "\u2011")}
         </span>
       </div>
     </AbsoluteFill>

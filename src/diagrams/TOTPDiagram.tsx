@@ -1,6 +1,5 @@
-import { Arrow } from "./shared/Arrow";
-import { Node } from "./shared/Node";
-import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfig } from "./shared/types";
+import { defineDiagram } from "./shared/defineDiagram";
+import type { DiagramArrowSpec, DiagramNodeSpec, DiagramStateConfig } from "./shared/types";
 
 /**
  * "How does 2FA/TOTP actually verify your 6-digit code" — shared-secret variant.
@@ -11,15 +10,15 @@ import type { DiagramArrowSpec, DiagramNodeSpec, DiagramProps, DiagramStateConfi
  */
 
 const NODES: Record<string, DiagramNodeSpec> = {
-  phone: { role: "client", label: "Authenticator App", subLabel: "Phone", x: 300, y: 260 },
-  server: { role: "server", label: "Server", x: 780, y: 260 },
-  secret: { role: "token", label: "Shared Secret", subLabel: "Set at enrollment", x: 540, y: 520 },
-  clock: { role: "token", label: "Time Counter", subLabel: "Unix time / 30s", x: 540, y: 780 },
-  hmacPhone: { role: "token", label: "HMAC-SHA1", subLabel: "Phone", x: 300, y: 1040 },
-  hmacServer: { role: "token", label: "HMAC-SHA1", subLabel: "Server", x: 780, y: 1040 },
-  codePhone: { role: "token", label: "6-digit code", subLabel: "Truncated", x: 300, y: 1300 },
-  codeServer: { role: "token", label: "6-digit code", subLabel: "Truncated", x: 780, y: 1300 },
-  compare: { role: "db", label: "Compare", x: 540, y: 1560 },
+  phone: { icon: "phone", role: "client", label: "Authenticator App", subLabel: "Phone", x: 300, y: 260 },
+  server: { icon: "server", role: "server", label: "Server", x: 780, y: 260 },
+  secret: { icon: "lock", role: "token", label: "Shared Secret", subLabel: "Set at enrollment", x: 540, y: 520 },
+  clock: { icon: "timer", role: "token", label: "Time Counter", subLabel: "Unix time / 30s", x: 540, y: 780 },
+  hmacPhone: { icon: "cpu", role: "token", label: "HMAC-SHA1", subLabel: "Phone", x: 300, y: 1040 },
+  hmacServer: { icon: "cpu", role: "token", label: "HMAC-SHA1", subLabel: "Server", x: 780, y: 1040 },
+  codePhone: { icon: "hash", role: "token", label: "6-digit code", subLabel: "Truncated", x: 300, y: 1300 },
+  codeServer: { icon: "hash", role: "token", label: "6-digit code", subLabel: "Truncated", x: 780, y: 1300 },
+  compare: { icon: "compare", role: "db", label: "Compare", x: 540, y: 1560 },
 };
 
 const ARROWS: Record<string, DiagramArrowSpec> = {
@@ -157,42 +156,4 @@ export const STATES: Record<string, DiagramStateConfig> = {
   },
 };
 
-export function TOTPDiagram({ state, progress, highlightNodes }: DiagramProps) {
-  const config = STATES[state] ?? STATES.idle;
-
-  return (
-    <>
-      {config.arrows.map((arrowId) => {
-        const spec = ARROWS[arrowId];
-        const from = NODES[spec.from];
-        const to = NODES[spec.to];
-        return (
-          <Arrow
-            key={arrowId}
-            from={{ x: from.x, y: from.y }}
-            to={{ x: to.x, y: to.y }}
-            progress={progress}
-            state={config.arrowState?.[arrowId] ?? "active"}
-            label={spec.label}
-            labelOffsetY={spec.labelOffsetY}
-          />
-        );
-      })}
-      {config.nodes.map((nodeId) => {
-        const spec = NODES[nodeId];
-        const isHighlighted = highlightNodes?.includes(nodeId);
-        return (
-          <Node
-            key={nodeId}
-            label={spec.label}
-            subLabel={spec.subLabel}
-            role={spec.role}
-            state={config.nodeState?.[nodeId] ?? (isHighlighted ? "active" : "idle")}
-            x={spec.x}
-            y={spec.y}
-          />
-        );
-      })}
-    </>
-  );
-}
+export const TOTPDiagram = defineDiagram(NODES, ARROWS, STATES);

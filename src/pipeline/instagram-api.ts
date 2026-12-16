@@ -134,7 +134,7 @@ export function createInstagramApi(options: InstagramApiOptions): InstagramApi {
         video_url: videoUrl,
         caption,
         share_to_feed: true,
-        // Without a cover Instagram uses the first frame, which for these reels is a dark title card.
+        // Without a cover Instagram uses the first frame, which for these reels is the title card.
         ...(coverUrl ? { cover_url: coverUrl } : {}),
       });
       return id;

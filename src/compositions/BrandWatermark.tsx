@@ -13,7 +13,7 @@ export function BrandWatermark() {
         height: 96,
         borderRadius: 16,
         objectFit: "cover",
-        boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
+        boxShadow: `0 4px 16px ${theme.colors.shadow}`,
       }}
     />
   );
