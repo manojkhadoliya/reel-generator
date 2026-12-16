@@ -7,6 +7,7 @@ import { SessionDiagram } from "../diagrams/SessionDiagram";
 import type { DiagramComponent } from "../diagrams/shared/types";
 import { TOTPDiagram } from "../diagrams/TOTPDiagram";
 import { VPNDiagram } from "../diagrams/VPNDiagram";
+import { WhatsAppDiagram } from "../diagrams/WhatsAppDiagram";
 import type { Beat } from "../pipeline/types";
 import { computeBeatFrameRanges } from "./frameRanges";
 
@@ -18,6 +19,7 @@ export const DIAGRAM_REGISTRY: Record<string, DiagramComponent> = {
   totp: TOTPDiagram,
   eventloop: EventLoopDiagram,
   https: HTTPSDiagram,
+  whatsapp: WhatsAppDiagram,
 };
 
 function BeatDiagram({ beat, previous }: { beat: Beat; previous?: Beat }) {

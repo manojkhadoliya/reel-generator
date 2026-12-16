@@ -57,5 +57,24 @@
       "publishedAt": "2026-11-17T07:03:36.356Z",
       "permalink": "https://www.instagram.com/reel/Df1WVEGjP8p/"
     }
+  },
+  {
+    "slug": "how-does-whatsapp-encryption-work-hi",
+    "topic": "How does WhatsApp encryption work?",
+    "language": "hi",
+    "s3Url": "s3://reel-generater/reels/how-does-whatsapp-encryption-work-hi/2026-12-16.mp4",
+    "date": "2026-12-16",
+    "instagram": {
+      "status": "published",
+      "caption": "आपका हर व्हाट्सऐप मैसेज कंपनी के सर्वर से होकर जाता है, फिर भी व्हाट्सऐप उसे पढ़ नहीं सकता। कैसे?\n\nप्राइवेट कीज़ कभी आपके फ़ोन से बाहर नहीं जातीं, दोनों फ़ोन एक ही सीक्रेट खुद बनाते हैं, और हर मैसेज की चाबी नई होती है। सर्वर को सिर्फ़ बेमतलब डेटा दिखता है।\n\nक्लाउड बैकअप की सुरक्षा अलग है, इसलिए सेटिंग्स में एंड-टू-एंड एन्क्रिप्टेड बैकअप ज़रूर ऑन करें।\n\n#whatsapp #encryption #cybersecurity #privacy #techinhindi #hindi #programming",
+      "etag": "\"5cd3395f346040ded2f53a3a8e85c5f7\"",
+      "account": "stack.future",
+      "coverS3Url": "s3://reel-generater/reels/how-does-whatsapp-encryption-work-hi/2026-12-16-cover.jpg",
+      "coverEtag": "\"6fa1e4ac3629f6ce19bfbd731b1c8eb8\"",
+      "containerId": "18229293040349004",
+      "mediaId": "18421130818082873",
+      "publishedAt": "2026-12-16T16:28:12.021Z",
+      "permalink": "https://www.instagram.com/reel/DhBB-eRpK7x/"
+    }
   }
 ]

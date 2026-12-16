@@ -1,0 +1,125 @@
+{
+  "topic": "How does WhatsApp encryption work?",
+  "slug": "how-does-whatsapp-encryption-work-hi",
+  "totalDurationSec": 83.28,
+  "language": "hi",
+  "beats": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "narration": "आपका हर व्हाट्सऐप मैसेज कंपनी के सर्वर से होकर जाता है। फिर भी व्हाट्सऐप उसे पढ़ नहीं सकता। कैसे?",
+      "durationSec": 8.2,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:through-server",
+        "highlightNodes": [
+          "server"
+        ]
+      }
+    },
+    {
+      "id": "explain-keys",
+      "type": "explain",
+      "narration": "जब आप व्हाट्सऐप सेट करते हैं, तो आपका फ़ोन चाबियों के जोड़े बनाता है। हर जोड़े में एक पब्लिक की होती है, और एक प्राइवेट की। प्राइवेट की कभी फ़ोन से बाहर नहीं जाती।",
+      "durationSec": 11.52,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:create-keys",
+        "highlightNodes": [
+          "yourPrivate",
+          "friendPrivate"
+        ]
+      }
+    },
+    {
+      "id": "explain-publish",
+      "type": "explain",
+      "narration": "सर्वर पर सिर्फ़ पब्लिक कीज़ अपलोड होती हैं। इन्हें कोई देख भी ले, तो इनसे मैसेज नहीं खुलता।",
+      "durationSec": 6.65,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:publish-keys",
+        "highlightNodes": [
+          "server"
+        ]
+      }
+    },
+    {
+      "id": "explain-fetch",
+      "type": "explain",
+      "narration": "जब आप किसी दोस्त को पहली बार मैसेज करते हैं, तो आपका फ़ोन सर्वर से उसकी पब्लिक कीज़ मँगाता है।",
+      "durationSec": 6.07,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:fetch-keys",
+        "highlightNodes": [
+          "you"
+        ]
+      }
+    },
+    {
+      "id": "explain-secret",
+      "type": "explain",
+      "narration": "आपका फ़ोन अपनी प्राइवेट कीज़ को दोस्त की पब्लिक कीज़ के साथ मिलाता है। दोस्त का फ़ोन यही काम उल्टी तरफ़ से करता है। दोनों को एक ही सीक्रेट मिलता है, जो नेटवर्क पर कभी भेजा ही नहीं गया।",
+      "durationSec": 12.7,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:shared-secret",
+        "highlightNodes": [
+          "yourSecret",
+          "friendSecret"
+        ]
+      }
+    },
+    {
+      "id": "explain-encrypted",
+      "type": "explain",
+      "narration": "अब मैसेज आपके फ़ोन पर ही लॉक होता है, और सिर्फ़ दोस्त के फ़ोन पर खुलता है। बीच में सर्वर को बस बेमतलब डेटा दिखता है।",
+      "durationSec": 8.31,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:encrypted",
+        "highlightNodes": [
+          "server"
+        ]
+      }
+    },
+    {
+      "id": "explain-ratchet",
+      "type": "explain",
+      "narration": "और हर मैसेज की चाबी नई होती है। इस्तेमाल के बाद पुरानी चाबी मिटा दी जाती है। यानी एक चाबी चोरी हो जाए, तो भी पुराने मैसेज नहीं खुलते। इसे डबल रैचेट कहते हैं।",
+      "durationSec": 12.81,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:ratchet",
+        "highlightNodes": [
+          "yourMessageKey",
+          "friendMessageKey"
+        ]
+      }
+    },
+    {
+      "id": "explain-backup",
+      "type": "explain",
+      "narration": "लेकिन ध्यान रहे, क्लाउड बैकअप की सुरक्षा अलग है। सेटिंग्स में जाकर एंड टू एंड एन्क्रिप्टेड बैकअप ज़रूर ऑन करें।",
+      "durationSec": 7.8,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:backup",
+        "highlightNodes": [
+          "backup"
+        ]
+      }
+    },
+    {
+      "id": "close",
+      "type": "close",
+      "narration": "व्हाट्सऐप यह जान सकता है कि आपने किससे और कब बात की, लेकिन क्या बात की, यह नहीं। क्योंकि चाबियाँ सिर्फ़ आपके और आपके दोस्त के फ़ोन में हैं।",
+      "durationSec": 9.22,
+      "visual": {
+        "type": "diagram",
+        "diagramState": "whatsapp:summary"
+      }
+    }
+  ]
+}
